@@ -7,6 +7,7 @@ export interface Project {
   status: "Live" | "In Development" | "Beta";
   statusColor: "green" | "yellow" | "blue";
   icon: string;
+  iconImg: string;
   color: string;
   tech: string[];
   features: string[];
@@ -18,7 +19,7 @@ export interface Project {
   };
 }
 
-export const projects: Project[] = [
+export const products: Project[] = [
   {
     id: "hooly",
     name: "Hooly",
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     status: "Live",
     statusColor: "green",
     icon: "💬",
+    iconImg: "/images/hooly-icon.png",
     color: "violet",
     tech: [
       "React Native 0.83",
@@ -80,6 +82,7 @@ export const projects: Project[] = [
     status: "In Development",
     statusColor: "yellow",
     icon: "⚡",
+    iconImg: "/images/mcpy-icon.png",
     color: "indigo",
     tech: [
       "React Native 0.83",

@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ProjectsPreview from "@/components/ProjectsPreview";
+import ProductsPreview from "@/components/ProductsPreview";
 import BlogSection from "@/components/BlogSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -11,7 +11,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <ProjectsPreview />
+        <ProductsPreview />
         <BlogSection />
         <Contact />
       </main>

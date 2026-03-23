@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { href: "/#about", label: "About", exact: false },
-  { href: "/projects", label: "Projects", exact: true },
+  { href: "/products", label: "Products", exact: true },
   { href: "/blog", label: "Blog", exact: false },
   { href: "/#contact", label: "Contact", exact: false },
 ];
@@ -32,16 +33,16 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0a0a0f]/90 backdrop-blur-md border-b border-white/5"
+          ? "bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-black/5 dark:border-white/5"
           : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="text-lg font-bold text-white tracking-tight hover:text-violet-400 transition-colors"
+          className="text-lg font-bold tracking-tight text-black dark:text-white hover:opacity-60 transition-opacity"
         >
-          codewithmert<span className="text-violet-500">.dev</span>
+          codewithmert<span className="opacity-40">.dev</span>
         </Link>
 
         {/* Desktop nav */}
@@ -52,51 +53,48 @@ export default function Navbar() {
               href={link.href}
               className={`text-sm transition-colors ${
                 isActive(link.href, link.exact)
-                  ? "text-white"
-                  : "text-gray-400 hover:text-white"
+                  ? "text-black dark:text-white font-medium"
+                  : "text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white"
               }`}
             >
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link
             href="/#contact"
-            className="text-sm px-4 py-2 rounded-full bg-violet-600 hover:bg-violet-500 text-white transition-colors"
+            className="text-sm px-4 py-2 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-80 transition-opacity font-medium"
           >
             Hire me
           </Link>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden text-gray-400 hover:text-white"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <div className="space-y-1.5">
-            <span
-              className={`block w-6 h-0.5 bg-current transition-transform ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-current transition-transform ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
-            />
-          </div>
-        </button>
+        {/* Mobile right */}
+        <div className="md:hidden flex items-center gap-3">
+          <ThemeToggle />
+          <button
+            className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <div className="space-y-1.5">
+              <span className={`block w-6 h-0.5 bg-current transition-transform ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+              <span className={`block w-6 h-0.5 bg-current transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
+              <span className={`block w-6 h-0.5 bg-current transition-transform ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+            </div>
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0a0a0f]/95 backdrop-blur-md border-t border-white/5 px-6 py-4 space-y-4">
+        <div className="md:hidden bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-black/5 dark:border-white/5 px-6 py-5 space-y-4">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`block transition-colors ${
+              className={`block text-sm transition-colors ${
                 isActive(link.href, link.exact)
-                  ? "text-white"
-                  : "text-gray-400 hover:text-white"
+                  ? "text-black dark:text-white font-medium"
+                  : "text-gray-500 dark:text-gray-400"
               }`}
               onClick={() => setMenuOpen(false)}
             >
