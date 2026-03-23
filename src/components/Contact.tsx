@@ -39,7 +39,7 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:hello@codewithmert.dev?subject=Hello from ${encodeURIComponent(form.name)}&body=${encodeURIComponent(form.message)}%0A%0AFrom: ${encodeURIComponent(form.email)}`;
+    const mailtoLink = `mailto:mertademgulenc@gmail.com?subject=Hello from ${encodeURIComponent(form.name)}&body=${encodeURIComponent(form.message)}%0A%0AFrom: ${encodeURIComponent(form.email)}`;
     window.open(mailtoLink);
     setStatus("sent");
     setTimeout(() => setStatus("idle"), 3000);
@@ -49,15 +49,8 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6 border-t border-black/6 dark:border-white/6">
       <div className="max-w-6xl mx-auto">
         <ScrollReveal className="mb-16 space-y-2">
-          <p className="text-xs font-medium tracking-widest uppercase text-gray-400 dark:text-gray-500">
-            Say hello
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white">
-            Get in Touch
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl">
-            Have a project idea or want to chat about AI & mobile?
-          </p>
+          <p className="text-xs font-medium tracking-widest uppercase text-gray-400 dark:text-gray-500">Say hello</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-black dark:text-white">Get in Touch</h2>
         </ScrollReveal>
 
         <div className="grid md:grid-cols-2 gap-12">
@@ -98,7 +91,7 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-black dark:bg-white text-white dark:text-black font-medium hover:opacity-80 transition-all hover:scale-[1.01] active:scale-[0.99]"
+                className="w-full py-3 rounded-xl bg-black dark:bg-white text-white dark:text-black font-medium hover:scale-[1.01] active:scale-[0.99]"
               >
                 {status === "sent" ? "Message sent ✓" : "Send Message"}
               </button>
@@ -109,23 +102,13 @@ export default function Contact() {
             <div className="space-y-3">
               <div className="p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-black/6 dark:border-white/6 space-y-1">
                 <p className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest">Email</p>
-                <a
-                  href="mailto:hello@codewithmert.dev"
-                  className="text-black dark:text-white hover:opacity-60 transition-opacity"
-                >
-                  hello@codewithmert.dev
+                <a href="mailto:hello@codewithmert.dev" className="text-black dark:text-white hover:opacity-60 transition-opacity">
+                  mertademgulenc@gmail.com
                 </a>
               </div>
               <div className="p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-black/6 dark:border-white/6 space-y-1">
                 <p className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest">Location</p>
-                <p className="text-black dark:text-white">Istanbul, Turkey 🇹🇷</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-black/6 dark:border-white/6 space-y-1">
-                <p className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest">Availability</p>
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Open to freelance & consulting
-                </div>
+                <p className="text-black dark:text-white">Ankara, Türkiye</p>
               </div>
             </div>
 

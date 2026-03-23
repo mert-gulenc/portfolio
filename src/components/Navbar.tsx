@@ -42,7 +42,7 @@ export default function Navbar() {
           href="/"
           className="text-lg font-bold tracking-tight text-black dark:text-white hover:opacity-60 transition-opacity"
         >
-          codewithmert<span className="opacity-40">.dev</span>
+          codewithmert
         </Link>
 
         {/* Desktop nav */}
@@ -65,7 +65,7 @@ export default function Navbar() {
             href="/#contact"
             className="text-sm px-4 py-2 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-80 transition-opacity font-medium"
           >
-            Hire me
+            Say Hello
           </Link>
         </div>
 

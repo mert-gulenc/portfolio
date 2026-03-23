@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BlogMarkdown from "@/components/BlogMarkdown";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -92,9 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           <article className="prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {post.content}
-            </ReactMarkdown>
+            <BlogMarkdown content={post.content} />
           </article>
 
           <div className="mt-16 pt-8 border-t border-black/6 dark:border-white/6">
