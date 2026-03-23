@@ -40,9 +40,12 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-black dark:text-white hover:opacity-60 transition-opacity"
+          className="flex items-center gap-2.5 hover:opacity-60 transition-opacity"
         >
-          codewithmert
+          <span className="w-8 h-8 rounded-full bg-black dark:bg-white flex items-center justify-center shrink-0">
+            <span className="text-sm font-bold text-white dark:text-black leading-none">m</span>
+          </span>
+          <span className="text-lg font-bold tracking-tight text-black dark:text-white">codewithmert</span>
         </Link>
 
         {/* Desktop nav */}
