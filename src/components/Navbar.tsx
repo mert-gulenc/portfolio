@@ -8,7 +8,8 @@ import ThemeToggle from "./ThemeToggle";
 const navLinks = [
   { href: "/#about", label: "About", exact: false },
   { href: "/products", label: "Products", exact: true },
-  { href: "/blog", label: "Blog", exact: false },
+  // Blog temporarily disabled — re-enable this entry to bring the blog back
+  // { href: "/blog", label: "Blog", exact: false },
   { href: "/#contact", label: "Contact", exact: false },
 ];
 

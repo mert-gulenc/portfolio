@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 import Navbar from "@/components/Navbar";
@@ -23,6 +24,9 @@ function getCoverStyle(tags: string[]) {
 }
 
 export default function BlogPage() {
+  // Blog temporarily disabled — remove the next line to bring the blog back
+  notFound();
+
   const posts = getAllPosts();
 
   return (

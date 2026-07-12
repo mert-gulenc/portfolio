@@ -8,7 +8,8 @@ export default function Footer() {
         <div className="flex gap-6">
           <a href="/#about" className="hover:text-black dark:hover:text-white transition-colors">About</a>
           <Link href="/products" className="hover:text-black dark:hover:text-white transition-colors">Products</Link>
-          <Link href="/blog" className="hover:text-black dark:hover:text-white transition-colors">Blog</Link>
+          {/* Blog temporarily disabled — re-enable this link to bring the blog back */}
+          {/* <Link href="/blog" className="hover:text-black dark:hover:text-white transition-colors">Blog</Link> */}
           <a href="/#contact" className="hover:text-black dark:hover:text-white transition-colors">Contact</a>
         </div>
       </div>

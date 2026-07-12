@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getPostBySlug } from "@/lib/blog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogMarkdown from "@/components/BlogMarkdown";
@@ -9,8 +9,12 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Blog temporarily disabled — no post pages are generated and unknown slugs 404.
+// To bring the blog back: restore `getAllPosts().map(...)` below, remove `dynamicParams`,
+// and re-add `getAllPosts` to the import above.
+export const dynamicParams = false;
 export async function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props) {
