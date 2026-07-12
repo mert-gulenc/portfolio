@@ -61,16 +61,17 @@ export default async function ProductDetailPage({ params }: Props) {
                   </div>
                 </div>
 
-                <span
-                  className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full mb-6 ${
-                    product.statusColor === "green"
-                      ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                      : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                  }`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${product.statusColor === "green" ? "bg-emerald-500" : "bg-amber-500"}`} />
-                  {product.status}
-                </span>
+                {product.links.website && (
+                  <a
+                    href={product.links.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-full mb-6 bg-white text-black font-medium border border-black/10 shadow-sm hover:bg-gray-100 transition-colors"
+                  >
+                    Visit site
+                    <span aria-hidden>↗</span>
+                  </a>
+                )}
 
                 <p className="text-gray-300 leading-relaxed max-w-xl">{product.longDescription}</p>
 
